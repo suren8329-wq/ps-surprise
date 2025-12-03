@@ -87,6 +87,13 @@ h1{color:var(--accent);font-size:28px;margin:6px 0}
 </style>
 </head>
 <body>
+  <!-- LOCK SCREEN -->
+<div id="lockScreen" style="position:fixed; top:0; left:0; width:100%; height:100%; background:#ffd6e8; display:flex; flex-direction:column; justify-content:center; align-items:center; z-index:9999;">
+  <h2 style="color:#ff4d7a; margin-bottom:12px;">Enter her name to open ❤️</h2>
+  <input id="unlockInput" type="text" placeholder="Type her name here" style="padding:10px; border-radius:12px; border:2px solid #ff9ccf; font-size:16px;" />
+  <button onclick="unlockPage()" style="margin-top:10px; padding:10px 20px; border:none; border-radius:12px; background:hotpink; color:white; font-weight:700; cursor:pointer;">Unlock</button>
+  <p id="wrongMsg" style="color:red; margin-top:8px; display:none;">Wrong name! Try again 💌</p>
+</div>
   <div class="container">
     <h1 id="pageTitle">For My Forever Potato ❤️</h1>
 
@@ -131,6 +138,22 @@ h1{color:var(--accent);font-size:28px;margin:6px 0}
   </div>
 
 <script>
+function unlockPage() {
+  const val = (document.getElementById('unlockInput').value || "").trim().toLowerCase();
+  const SECRET_NAME = "preeshasuren"; // replace with your secret name
+  if (val === SECRET_NAME.toLowerCase()) {
+    document.getElementById('lockScreen').style.display = "none";
+    // focus first element if needed
+    document.getElementById('unlockInput').blur();
+  } else {
+    const msg = document.getElementById('wrongMsg');
+    msg.style.display = "block";
+    setTimeout(() => { msg.style.display = "none"; }, 2000);
+  }
+}
+
+// Optional: autofocus input on page load
+document.getElementById('unlockInput').focus();
 /* -------------- CONFIG: set filenames and messages -------------- */
 /* If you change file names, update here */
 const IMAGES = ["Photo1.jpg","Photo2.jpg","Photo3.jpg","Photo4.jpg","Photo5.jpg","Photo6.jpg","Photo7.jpg","Photo8.jpg"];
@@ -218,4 +241,5 @@ function tryUnlock(){
 updateMusicBtnLabel();
 </script>
 </body>
+
 </html>
