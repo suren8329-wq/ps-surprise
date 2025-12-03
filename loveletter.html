@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>This Is What My Heart Felt ❤️</title>
+<style>
+body{ margin:0; font-family:Arial, sans-serif; background: linear-gradient(180deg,#ffe6f0,#fff); text-align:center; overflow-x:hidden; }
+.wrapper{ max-width:820px; margin:22px auto; padding:18px; }
+h2{ color:#d40055 }
+.letter{ background:#fff; padding:20px; border-radius:14px; color:#b70059; box-shadow:0 10px 30px rgba(255,80,150,0.08); font-size:18px; line-height:1.45 }
+#kissBtn{ margin-top:14px; padding:12px 20px; font-size:18px; border-radius:28px; border:none; background:linear-gradient(90deg,#ff6aa8,#ff4d7a); color:#fff; cursor:pointer; box-shadow:0 10px 30px rgba(255,80,140,0.12) }
+.fire{ position:fixed; font-size:28px; animation: explode 900ms ease-out forwards; pointer-events:none }
+@keyframes explode { 0%{transform:scale(.2);opacity:1} 100%{transform:scale(1.6);opacity:0} }
+.kiss{ position:fixed; bottom:10px; font-size:30px; animation: kissUp 2s linear forwards; pointer-events:none }
+@keyframes kissUp { 0%{transform:translateY(0);opacity:1} 100%{transform:translateY(-420px);opacity:0} }
+</style>
+</head>
+<body>
+  <div class="wrapper">
+    <h2>Dear Potatooo ❤️</h2>
+    <div class="letter" id="letterBox">
+      From the day you were close to me as a frd..I was the happiest person,<br>
+      Iam ready to meet any Kinda struggles to be together..If you accept my love...<br>
+      Ennaku literal haa unnaku life laa kidaikathaa freedom from your home
+      aprm ena kettalum ethachum noo solli vangi tharaamaa irrukurathu suthama
+      pudikala..So nee aasai pata elathayum fulfill pananumnu ennaku aasai..
+      And also nee en life laa iruntha en life rombaa nallarukumnu feel aagthu.
+      If you accept me...We would be together and lead a happy life in future...
+      With self hope ~Your Suren. 😘<br><br>
+      I love you forever di potatoo. 💞
+    </div>
+
+    <button id="kissBtn" onclick="sendKiss()">💋 Send a Kiss</button>
+  </div>
+
+<script>
+/* fireworks hearts when page loads */
+function doFireworks(){
+  for (let i=0;i<18;i++){
+    const f = document.createElement('div');
+    f.className='fire';
+    f.innerHTML='❤️';
+    f.style.left = (10 + Math.random()*80) + '%';
+    f.style.top = (10 + Math.random()*70) + '%';
+    f.style.fontSize = (18 + Math.random()*30) + 'px';
+    document.body.appendChild(f);
+    setTimeout(()=> f.remove(),900);
+  }
+}
+window.onload = doFireworks;
+
+/* kiss animation */
+function sendKiss(){
+  const k = document.createElement('div');
+  k.className='kiss';
+  k.innerHTML = '💋';
+  k.style.left = (20 + Math.random()*60) + '%';
+  document.body.appendChild(k);
+  setTimeout(()=> k.remove(),2000);
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>My Preesha❤️</title>
+<style>
+:root{
+  --bg:#ffd6e8; --accent:#ff4d7a; --card:#fff;
+}
+*{box-sizing:border-box}
+body{
+  margin:0; font-family: "Poppins", Arial, sans-serif;
+  background: linear-gradient(180deg,var(--bg),#fff);
+  color:#3a1f3a; text-align:center; overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+
+/* Header & message */
+.container{max-width:920px;margin:18px auto;padding:18px}
+h1{color:var(--accent);font-size:28px;margin:6px 0}
+#love-msg{background:var(--card); padding:12px 16px; width:88%; max-width:760px; margin:10px auto;border-radius:12px; box-shadow:0 8px 30px rgba(200,0,100,0.06); color:#7a1848}
+
+#photo {
+    width: 320px !important;   /* make smaller */
+    height: 320px !important;  /* perfect square */
+    object-fit: cover;         /* avoid stretched face */
+    display: block;
+    margin: 0 auto;
+    border-radius: 20px;       /* small rounded corners */
+}
+
+.heart-landscape {
+    width: 50px;
+    height: 50px;
+    clip-path: path("M50 15 C80 -5 0 0 5 25 C10 30 50 70 50 70 C50 70 90 50 95 25 C95 0 60 -5 50 15 Z");
+    background-size: cover;
+    background-position: center;
+    margin: 0 auto;
+    transition: opacity 0.5s ease;
+}
+/* heartbeat animation */
+#photo.heartbeat {
+  animation: beat 2.1s infinite ease-in-out;
+}
+@keyframes beat {
+  0%,100%{ transform:scale(1); }
+  50%{ transform:scale(1.08); }
+}
+/* heartbeat animation */
+#photo.heartbeat { animation: heartbeat 2.5s infinite; }
+@keyframes heartbeat {
+  0%,100%{ transform: scale(1); filter:drop-shadow(0 0 10px rgba(255,0,120,0.22)) }
+  50% { transform: scale(1.03); filter:drop-shadow(0 0 22px rgba(255,0,120,0.38)) }
+}
+
+/* popup message under photo */
+#popup {
+  width:86%; max-width:360px; margin:12px auto; background:var(--card);
+  color: #b70059; padding:10px 12px; border-radius:10px; box-shadow:0 8px 20px rgba(200,0,100,0.06);
+  display:none; font-size:16px;
+}
+
+/* music button */
+.controls { margin-top:12px; display:flex; gap:12px; justify-content:center; align-items:center; flex-wrap:wrap;}
+#musicBtn {
+  background: linear-gradient(90deg,#ff6aa8,#ff4d7a); color:white; border:none; padding:10px 18px; border-radius:24px; font-weight:700; cursor:pointer;
+  box-shadow:0 8px 22px rgba(255,80,140,0.15);
+}
+
+/* secret unlock box */
+#secretBox{ margin-top:18px }
+#nameInput { padding:10px; border-radius:12px; border:2px solid #ff9ccf; width:72%; max-width:420px; font-size:16px; }
+.unlockBtn { margin-top:8px; padding:10px 18px; border-radius:12px; background:hotpink; color:white; border:none; cursor:pointer; font-weight:700; }
+
+/* floating hearts */
+.heart{ position:fixed; bottom:-20px; font-size:20px; animation: floatUp linear infinite; pointer-events:none; transform-origin:center; }
+@keyframes floatUp{ 0%{ transform: translateY(0) rotate(0deg); opacity:1 } 100%{ transform: translateY(-800px) rotate(25deg); opacity:0 } }
+
+/* responsive */
+@media (max-width:480px){
+  h1{font-size:22px}
+  #love-msg{font-size:15px}
+  #nameInput{width:78%}
+  .controls{flex-direction:column}
+}
+</style>
+</head>
+<body>
+  <div class="container">
+    <h1 id="pageTitle">For My Forever Potato ❤️</h1>
+
+    <!-- A short personal message under the title -->
+    <div id="love-msg">
+      Preesha you literally changed this boy...en aasai ellaam nee 
+      enoodaa enkudaa en life partner haa irrukanum...I want to share 
+      my life with you..unkudaa rombaa happy haa oru life haa lead pannanumnu
+      aasaiya irunthan...But nee thidurnu no solluvanu expect pannala..nee ennaku
+      kk solliruvanu expect pannaen..but nadakalaa...It's kk preesha I accept that...
+      But I'll be still waiting for you...But nan una distrub panna mattaen Don't worry
+      Unnaku epdinu therla preesha but ennaku inthaa one month serious haaa en life laaa
+      rombaa happiest person haa irunthaan...Everyone knows it dii...I can't loose you my
+      Potato...Thanks Preesha you made this guy the really happiest person for this one
+      month..inemee epdinu therla...But I'll be waiting!!🥺❤️
+    </div>
+
+    <!-- audio (muted autoplay due to browser rules; will unmute on first interaction) -->
+    <audio id="bgmusic" autoplay loop muted>
+      <source src="music.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="controls">
+      <button id="musicBtn" onclick="toggleMusic()">▶ Play / Pause Music</button>
+    </div>
+
+    <!-- Photo area: click image to go to the next -->
+    <div class="photo-wrap">
+      <img id="photo" class="heartbeat" src="Photo1.jpg" alt="photo" title="Tap to see next photo">
+    </div>
+
+    <div id="popup"></div>
+
+    <!-- Secret unlock box -->
+    <div id="secretBox">
+      <p style="color:var(--accent);font-weight:700">Enter her name to unlock a surprise 💝</p>
+      <input id="nameInput" type="text" placeholder="Type her name here" />
+      <div>
+        <button class="unlockBtn" onclick="tryUnlock()">Unlock ❤️</button>
+      </div>
+    </div>
+  </div>
+
+<script>
+/* -------------- CONFIG: set filenames and messages -------------- */
+/* If you change file names, update here */
+const IMAGES = ["Photo1.jpg","Photo2.jpg","Photo3.jpg","Photo4.jpg","Photo5.jpg","Photo6.jpg","Photo7.jpg","Photo8.jpg"];
+const POP_MSGS = [
+  "The most lovable day in my life ❤️",
+  "The unexpected happy moment with you 💕",
+  "Cute little candid potatoo😘",
+  "Such a lovely one😘",
+  "Lovely and noiceee onee💕",
+  "This is my most favourite cute one dii💕",
+  "The pic you kept as WP wallpaper as I said😘",
+  "The diwali look which can't be admired ❤️",
+  ];
+const SECRET_NAME = "preesha"; // unlock name (lowercase) - change if you want
+/* --------------------------------------------------------------- */
+
+let idx = 0;
+const photoEl = document.getElementById('photo');
+const popup = document.getElementById('popup');
+const music = document.getElementById('bgmusic');
+const musicBtn = document.getElementById('musicBtn');
+
+/* Click image => advance to next and show popup; also unmute/play music */
+photoEl.addEventListener('click', () => {
+  // unmute music on first user interaction
+  if (music.muted) { music.muted = false; music.play(); updateMusicBtnLabel(); }
+  nextPhoto();
+});
+
+function nextPhoto(){
+  idx = (idx + 1) % IMAGES.length;
+  photoEl.src = IMAGES[idx];
+  showPopup(POP_MSGS[idx]);
+}
+
+/* popup display */
+function showPopup(text){
+  popup.textContent = text;
+  popup.style.display = "block";
+  // setTimeout removed → stays until next click
+}
+
+/* Music control button (toggle play/pause) */
+function toggleMusic(){
+  if (music.paused) { music.play(); music.muted = false; }
+  else { music.pause(); }
+  updateMusicBtnLabel();
+}
+function updateMusicBtnLabel(){
+  musicBtn.textContent = music.paused ? "▶ Play Music" : "⏸ Pause Music";
+}
+
+/* If music autoplay is blocked: we used muted autoplay; unmute on first click anywhere */
+document.addEventListener('click', function onceUnmute(){ 
+  if (music.muted) { music.muted = false; music.play(); updateMusicBtnLabel(); }
+  document.removeEventListener('click', onceUnmute);
+});
+
+/* floating hearts generator */
+function createHeart(){
+  const h = document.createElement('div');
+  h.className = 'heart';
+  h.innerHTML = '🤍';
+  h.style.left = Math.random() * window.innerWidth + 'px';
+  h.style.fontSize = (12 + Math.random()*26) + 'px';
+  h.style.animationDuration = (3 + Math.random()*5) + 's';
+  document.body.appendChild(h);
+  setTimeout(()=> h.remove(), 7000);
+}
+setInterval(createHeart, 450);
+
+/* Secret unlock */
+function tryUnlock(){
+  const val = (document.getElementById('nameInput').value || "").trim().toLowerCase();
+  if (val === SECRET_NAME.toLowerCase()){
+    // go to secret page
+    window.open('loveletter.html',
+    '_blank');
+  } else {
+    alert("Awww no 😝 that's not the right magic name. Try again 💌");
+  }
+}
+
+/* Initial music button label */
+updateMusicBtnLabel();
+</script>
+</body>
+</html>
